@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainMenuFragment">
+
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="com.example.truthordare.ui.main_menu.MainMenuFragment"
+        android:label="Главное меню"
+        tools:layout="@layout/fragment_main_menu">
+
+        <action
+            android:id="@+id/action_mainMenu_to_addPlayer"
+            app:destination="@id/addPlayerFragment" />
+
+        <action
+            android:id="@+id/action_mainMenu_to_playerConfirm"
+            app:destination="@id/playerConfirmFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addPlayerFragment"
+        android:name="com.example.truthordare.ui.add_player.AddPlayerFragment"
+        android:label="Добавить игрока"
+        tools:layout="@layout/fragment_add_player" />
+
+    <fragment
+        android:id="@+id/playerConfirmFragment"
+        android:name="com.example.truthordare.ui.player_confirm.PlayerConfirmFragment"
+        android:label="Подтверждение игроков"
+        tools:layout="@layout/fragment_player_confirm">
+
+        <action
+            android:id="@+id/action_playerConfirm_to_wheel"
+            app:destination="@id/wheelFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/wheelFragment"
+        android:name="com.example.truthordare.ui.wheel.WheelFragment"
+        android:label="Колесо выбора"
+        tools:layout="@layout/fragment_wheel">
+
+        <action
+            android:id="@+id/action_wheel_to_truthOrDare"
+            app:destination="@id/truthOrDareFragment">
+            <argument
+                android:name="playerIndex"
+                app:argType="integer" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/truthOrDareFragment"
+        android:name="com.example.truthordare.ui.truth_or_dare.TruthOrDareFragment"
+        android:label="Правда или Действие"
+        tools:layout="@layout/fragment_truth_or_dare">
+
+        <action
+            android:id="@+id/action_truthOrDare_to_question"
+            app:destination="@id/questionFragment">
+            <argument
+                android:name="playerIndex"
+                app:argType="integer" />
+            <argument
+                android:name="choice"
+                app:argType="string" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/questionFragment"
+        android:name="com.example.truthordare.ui.question_screen.QuestionFragment"
+        android:label="Вопрос/Задание"
+        tools:layout="@layout/fragment_question">
+
+        <action
+            android:id="@+id/action_question_to_wheel"
+            app:destination="@id/wheelFragment" />
+    </fragment>
+
+</navigation>
